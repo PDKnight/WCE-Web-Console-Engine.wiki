@@ -3,7 +3,7 @@
 ## What is it?
 It's an engine for creating terminal-based games in web browsers.
 
-## Instalation
+## Installation
 1. Download zipped (.zip) version of repository
 2. Put it somewhere on your server (It has to be on server due to maps, which are written in PHP because of protection)
 3. Change your `assets/config.js` file
