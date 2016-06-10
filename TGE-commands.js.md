@@ -1,4 +1,4 @@
-# TGE-commands.js
+# assets/TGE-commands.js
 
 ```javascript
 // My own XXHR library, grabbed from https://github.com/PDKnight/XXHR
