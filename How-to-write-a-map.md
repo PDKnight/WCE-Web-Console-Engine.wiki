@@ -1,3 +1,4 @@
+**[< Back](../)**
 # assets/maps/map1.php
 
 ## Example of a map
