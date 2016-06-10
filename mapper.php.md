@@ -1,4 +1,4 @@
-**[< Back](../)**
+**[< Back](../wiki)**
 # assets/maps/mapper.php
 
 Because of security issues I decided to make this file. If you can write it in JS code then your users **could see** the whole map system by **viewing the source code**. That's why I put whole map system on server side.
