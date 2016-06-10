@@ -1,3 +1,4 @@
+**[< Back](../)**
 # assets/config.js
 ```javascript
 var Config = {
