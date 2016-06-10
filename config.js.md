@@ -1,4 +1,4 @@
-**[< Back](/)**
+**[< Back](../wiki)**
 # assets/config.js
 ```javascript
 var Config = {
