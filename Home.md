@@ -14,3 +14,9 @@ It's an engine for creating terminal-based games in web browsers.
 
 ---
 ## Configuration
+* **assets**:
+  * [config.js](config.js)
+  * [TGE-commands.js](TGE-commands.js)
+  * **maps**:
+    * [mapper.php](mapper.php)
+    * [How to write a map](How-to-write-a-map)
