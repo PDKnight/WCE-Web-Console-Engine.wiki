@@ -1,4 +1,4 @@
-**[< Back](../)**
+**[< Back](../wiki)**
 # assets/TGE-commands.js
 
 ```javascript
