@@ -1,3 +1,4 @@
+**[< Back](../)**
 # assets/TGE-commands.js
 
 ```javascript
