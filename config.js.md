@@ -19,5 +19,5 @@ var Config = {
   * **textColor**: color of text (supported formats are HEX, RGB, RGBA, HSL or just plain text).
   * **bgColor**: color of background.
   * **terminal**: look of command line. For example if you are in main directory, by default you see `C:/>` in command line.
-  * **scrollable**: true/false. If set to true, the scrollbar at the right size of website will be shown.
+  * **scrollable**: true/false. If set to true, the scrollbar at the right side of website will be shown.
 * **map**: File path of `mapper.php` file.
