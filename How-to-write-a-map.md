@@ -91,6 +91,6 @@ $map = [
     ]
 ];
 ```
-Texts can be written with color formatting. You can find more at [`color formatting`](./Color-formatting).
+Texts can be written with color formatting. You can find more at [**`color formatting`**](./Color-formatting).
 
 Quite simple, right?
