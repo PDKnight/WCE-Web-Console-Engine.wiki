@@ -30,10 +30,11 @@ Here is how a custom command structure should look like:
 ```javascript
 'command_name': {
 	description: 'Awesome command!',
-	exec: function() {
+	exec: function(args) {
 		// JavaScript code...
 	}
 }
 ```
 * **description**: description of the file which you can see with `?` or `help` commands.
 * **exec**: a function that is executed when a user typed your command.
+  * *args*: arguments that user used after command (for example if user types `"a b c"`, command will be `"a"` and arguments `["b", "c"]`). Note that args is an array.
