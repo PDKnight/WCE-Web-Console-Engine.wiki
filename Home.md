@@ -32,7 +32,7 @@ Returns current TGE instance name.
 
 ---
 
-###TGE.path:
+## TGE.path:
 ####TGE.path.pathPrefix
 Returns current path prefix.
 ####TGE.path.path
@@ -48,7 +48,7 @@ Navigates user by path.
 
 ---
 
-###TGE.getInstance() functions (and variables):
+## TGE.getInstance() functions (and variables):
 ####TGE.getInstance().log(message [, type])
 Prints out message depending on type.
 * **message**: message to show.
