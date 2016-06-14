@@ -1,3 +1,5 @@
+**[< Back](../wiki)**
+
 You can also use color formatting in logging system in TGE. Basically, there are two types of logging:
 
 1. **cmd logging**, while typing command
