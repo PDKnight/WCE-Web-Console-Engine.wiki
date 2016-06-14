@@ -79,15 +79,18 @@ Trims a text. Example:
 Replaces `<`, `>`, `&` and ` ` to `&lt;`, `&gt;`, `&amp;`, `&nbsp;`. Example:
 ```javascript
 '> rock&roll! <'.replaceHTMLCharacters() // will return '&gt;&nbsp;rock&amp;roll!&nbsp;&lt;'
+```
 
 ####String.prototype.nl2br()
 Replaces all new lines to `<br>`'s. Example:
 ```javascript
 'first\nsecond!'.nl2br() // will return 'first<br>second!'
+```
 
 ####String.prototype.replaceChatColors()
 Replaces all instances of `"&amp;"` following `0-9`, `a-f` or `r` with `font` tags.
 ```javascript
 'hello &athere &r!'.replaceHTMLCharacters().replaceChatColors()
 // will return 'hello&nbsp;<font color="#5F5">there&nbsp;<font color="#C0C0C0">!'
+```
 More about color formatting at [**color formatting**](./Color-formatting).
