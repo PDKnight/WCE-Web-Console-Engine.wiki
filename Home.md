@@ -72,19 +72,22 @@ Returns all TGE commands from `assets/TGE-commands.js` file.
 ####String.prototype.trim()
 Trims a text. Example:
 ```javascript
-'  some text     '.trim() // returns 'some text'
+'  some text     '.trim()
+// returns 'some text'
 ```
 
 ####String.prototype.replaceHTMLCharacters()
 Replaces `<`, `>`, `&` and ` ` to `&lt;`, `&gt;`, `&amp;`, `&nbsp;`. Example:
 ```javascript
-'> rock&roll! <'.replaceHTMLCharacters() // will return '&gt;&nbsp;rock&amp;roll!&nbsp;&lt;'
+'> rock&roll! <'.replaceHTMLCharacters()
+// will return '&gt;&nbsp;rock&amp;roll!&nbsp;&lt;'
 ```
 
 ####String.prototype.nl2br()
 Replaces all new lines to `<br>`'s. Example:
 ```javascript
-'first\nsecond!'.nl2br() // will return 'first<br>second!'
+'first\nsecond!'.nl2br()
+// will return 'first<br>second!'
 ```
 
 ####String.prototype.replaceChatColors()
