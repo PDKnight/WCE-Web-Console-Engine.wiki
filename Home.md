@@ -49,6 +49,8 @@ Navigates user by path.
 ---
 
 ## TGE.getInstance() functions (and variables):
+####TGE.getInstance().version
+Returns current version of TGE.
 ####TGE.getInstance().log(message [, type])
 Prints out message depending on type.
 * **message**: message to show.
@@ -65,6 +67,8 @@ Returns query selector of TGE environment.
 Returns TGE config from `assets/config.js` file.
 ####TGE.getInstance().commands
 Returns all TGE commands from `assets/TGE-commands.js` file.
+####TGE.getInstance().items
+Returns all user's items.
 
 ---
 
