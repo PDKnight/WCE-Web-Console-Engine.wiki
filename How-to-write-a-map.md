@@ -173,8 +173,8 @@ Note that I also added new directory, `"another_one"` because we can't go to `"f
 
 Now you can enjoy your first map! Try to go to `"first_directory"`, pick your key, go directory up and go to `"second`! :)
 ```
-cd first_directory
-pick key
-cd ..
-cd second
+C:/> cd first_directory
+C:/first_directory> pick key
+C:/first_directory> cd ..
+C:/> cd second
 ```
