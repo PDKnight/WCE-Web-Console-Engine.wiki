@@ -112,3 +112,69 @@ $map = [
 Texts can be written with color formatting. You can find more at [**`color formatting`**](./Color-formatting).
 
 Quite simple, right?
+
+Now let's add more than simple going through directories. Let's say we want to make `"second"` folder private. Then you have to add `"items"` to it like so:
+
+```php
+<?php
+$map = [
+    "text" => [
+        "Some text."
+    ],
+    "dirs" => [
+        "first_directory" => [
+            "text" => [
+                "Welcome to first_directory. How is it?",
+                "You can use multiple lines, too! :O"
+            ]
+        ],
+        "second" => [
+            "items" => ["key"],
+            "dirs" => [
+                "third" => []
+            ]
+        ]
+    ]
+];
+```
+
+I also added new directory called `"third"` because without it we can't go to `"second"`. So now if you want to type `"cd second"`, you will get an error because you need right key in inventory to go there.
+
+So you need to get that item somehow. To do so, add `"pick"` in a folder where you can get that item. Let's say we want to pick our `"key"` in `"first_directory"`. So let's add `"pick"` there:
+
+```php
+<?php
+$map = [
+    "text" => [
+        "Some text."
+    ],
+    "dirs" => [
+        "first_directory" => [
+            "text" => [
+                "Welcome to first_directory. How is it?",
+                "You can use multiple lines, too! :O"
+            ],
+            "pick" => ["key"],
+            "dirs" => [
+                "another_one" => []
+            ]
+        ],
+        "second" => [
+            "items" => ["key"],
+            "dirs" => [
+                "third" => []
+            ]
+        ]
+    ]
+];
+```
+
+Note that I also added new directory, `"another_one"` because we can't go to `"first_directory"` if it hasn't got any directory in it :)
+
+Now you can enjoy your first map! Try to go to `"first_directory"`, pick your key, go directory up and go to `"second`! :)
+```
+cd first_directory
+pick key
+cd ..
+cd second
+```
