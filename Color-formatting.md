@@ -1,6 +1,6 @@
 **[< Back](../wiki)**
 
-You can also use color formatting in logging system in TGE. Basically, there are two types of logging:
+You can also use color formatting in logging system in WCE. Basically, there are two types of logging:
 
 1. **cmd logging**, while typing command
 2. **basic logging**, while printing something in game
@@ -12,9 +12,9 @@ We use color formatting in the second type of logging. Specifically, in:
 
 So, for example with this code
 ```javascript
-TGE.getInstance().log('this is a &atest');
+WCE.getInstance().log('this is a &atest');
 ```
-will TGE print to the website colored text like below:
+will WCE print to the website colored text like below:
 
 ![test](http://image.prntscr.com/image/6610ea93d85641198f9f8036383857ef.png)
 
