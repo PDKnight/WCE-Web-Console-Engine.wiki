@@ -1,4 +1,4 @@
-
+**[< Back](../wiki)**
 # assets/WCE-gameSettings.js
 ```javascript
 WCE.path = {
