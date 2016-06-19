@@ -17,6 +17,6 @@ var Config = {
   * **name**: name of your game. It will appear as a title of website.
   * **textColor**: color of text (supported formats are HEX, RGB, RGBA, HSL or just plain text).
   * **bgColor**: color of background.
-  * **terminal**: look of command line. For example if you are in main directory, by default you see `C:/>` in command line.
+  * **terminal**: look of command line. For example if you are in main directory, by default (without WCE.path) you see `>` in command line.
   * **scrollable**: true/false. If set to true, the scrollbar at the right side of website will be shown.
 * **map**: File path of `mapper.php` file.
