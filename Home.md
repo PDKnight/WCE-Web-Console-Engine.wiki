@@ -82,6 +82,10 @@ Importer.add
 ## Color formatting
 * [**Color formatting**](./Color-formatting)
 
+---
+
+# List of all functions and variables you can use in WCE:
+
 ## Custom functions
 ##### WCE.getInstance()
 Returns first WCE instance.
