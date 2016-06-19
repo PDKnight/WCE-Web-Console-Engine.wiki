@@ -1,5 +1,5 @@
 **[< Back](../wiki)**
-# assets/TGE-commands.js
+# assets/WCE-commands.js
 
 ```javascript
 // My own XXHR library, grabbed from https://github.com/PDKnight/XXHR
@@ -9,14 +9,14 @@ var Commands = {
 	'ping': {
 		description: 'Pong!',
 		exec: function(args) {
-			TGE.getInstance().log('&aP&6o&bn&eg&7!');
+			WCE.getInstance().log('&aP&6o&bn&eg&7!');
 		}
 	},
 	'clear': {
 		description: 'Clears the console.',
 		exec: function() {
 			document.querySelector(
-				TGE.getInstance().environment + ' #terminal'
+				WCE.getInstance().environment + ' #terminal'
 			).innerHTML = '';
 		}
 	},
