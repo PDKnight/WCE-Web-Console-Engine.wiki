@@ -1,6 +1,6 @@
 # assets/WCE-listeners.js
 
-Those functions below you can use in your `WCE-listeners.js` file:
+These functions below you can use in your `WCE-listeners.js` file:
 
 ##### WCE.addInitListener(fn)
 Adds new listener function that is executed when new instance was inited.
