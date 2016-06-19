@@ -2,15 +2,14 @@
 # assets/config.js
 ```javascript
 var Config = {
-	welcome: '&aTGE environment [v%version%].\n&rType "?" or "help" for help.',
-	game: {
-		name: 'TGE game',
+	welcome: '&aWCE environment [v%version%].\n&rType "?" or "help" for help.',
+	look: {
+		name: 'WCE console',
 		textColor: '#C0C0C0',
 		bgColor: 'black',
 		terminal: '> ',
 		scrollable: false
-	},
-	map: 'assets/maps/mapper.php'
+	}
 };
 ```
 * **welcome**: welcome message that appears at the start of the web.
