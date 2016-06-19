@@ -1,100 +1,170 @@
-# TGE - Terminal Game Engine
+# WCE - Web Console Engine
 
 ## What is it?
-It's an engine for creating terminal-based games in web browsers.
+It's an engine for creating fully customizable terminals in browser.
 
-## Installation
+![WCE environment](http://image.prntscr.com/image/da708e9a08a7423e979d5c7b11b45f17.png)
+
+## Instalation
 1. Download zipped (.zip) version of repository
 2. Put it somewhere on your server (It has to be on server due to maps, which are written in PHP because of protection)
-3. Change your `assets/config.js` file
-4. Change your `assets/maps/your_map_name.php`
-5. Change your `assets/maps/mapper.php` filename at the start of file to load the map you want.
-6. Run index.html
-7. That's it! :)
+3. Change your configuration files
+4. Run `example/index.html`
+5. That's it! :)
+
+## How to import and init WCE
+Basic import (without listeners):
+```html
+<!-- WCE environment element. -->
+<div id="wceenv"></div>
+
+<script src="assets/config.js"></script>
+<script src="../WCE.js"></script>
+<script src="assets/WCE-commands.js"></script>
+<script>
+    WCE.createInstance('#wceenv', Config, Commands);
+    WCE.getInstance().init();
+</script>
+```
+With listeners (you have to use my [**`Importer.js`**](https://github.com/PDKnight/Importer.js) to easily import and run JS files together):
+```html
+<!-- WCE environment element. -->
+<div id="wceenv"></div>
+
+<script>
+// Importer.js by PDKnight.
+// You can find more at https://github.com/PDKnight/Importer.js/tree/master/src
+var XXHR=function(){var t=[":(",":[","._.","(O.o)","d[O_O]b",";(",":'("],e="No XHR, no more fun.",n="The XHR failed",r=function(t){if("undefined"!=typeof XMLHttpRequest)return new XMLHttpRequest;if("undefined"!=typeof ActiveXObject){if("string"!=typeof arguments.callee.activeXString)for(var n=["MSXML2.XMLHttp.6.0","MSXML2.XMLHttp.3.0","MSXML2.XMLHttp"],r=0,o=n.length;o>r;r++)try{var a=new ActiveXObject(n[r]);return arguments.callee.activeXString=n[r],a}catch(i){}return new ActiveXObject(arguments.callee.activeXString)}throw"function"==typeof t&&t(e),new Error(e)};return{request:function(e,o,a,i,s){if("string"!=typeof e)throw new Error("XXHR().response function requires at least 1 parameter (string).");var u=r(a),i=i||!0,c=s?"post":"get",s=s?s:null;u.onreadystatechange=function(){if(4==u.readyState){if(!(u.status>=200&&u.status<300||304==u.status)){var e=n+" "+t[Math.floor(Math.random()*t.length)]+" [status:"+u.status+"]";throw"function"==typeof a&&a(e,u.status),new Error(e)}var r=u.responseText;"function"==typeof o&&o(r)}},u.open(c,e,i),u.send(s)}}},Importer={version:"1.1",add:function(){if(0!=arguments.length){for(var t,e=!1,n=[],r=arguments.length-1;r>=0;r--)n.unshift(arguments[r]);var o=n[n.length-1],a=n[n.length-2];n.length>2&&"function"==typeof a&&"boolean"==typeof o?(t=a,e=o,n.splice(-2,2)):n.length>1&&"function"==typeof o?(t=o,n.splice(-1,1)):n.length>1&&"boolean"==typeof o&&(e=o,n.splice(-1,1)),0!=n.length&&this.loadScripts(n,0,t,[],e)}},loadScripts:function(t,e,n,r,o){return e==t.length?void("function"==typeof n&&n(r)):void XXHR().request(t[e],function(a){var i=document.createElement("script");o?i.innerHTML="try{"+a+"}catch(ex){}":i.innerHTML=a,document.body.appendChild(i),Importer.loadScripts(t,e+1,n,r,o)},function(a,i){r.push({file:t[e],message:a,status:i}),Importer.loadScripts(t,e+1,n,r,o)})}};
+</script>
+
+<script>
+Importer.add
+(
+    'assets/config.js',
+    '../WCE.js',
+    'assets/WCE-gameSettings.js',
+    'assets/WCE-commands.js',
+    function()
+    {
+        WCE.createInstance('#wceenv', Config, Commands);
+        
+        Importer.add
+        (
+            'assets/WCE-listeners.js',
+
+            function()
+            {
+                WCE.getInstance().init();
+            }
+        );
+    }
+);
+</script>
+```
 
 ---
 ## Configuration
-* **assets**:
-  * [config.js](config.js)
-  * [TGE-commands.js](TGE-commands.js)
-  * **maps**:
-    * [mapper.php](mapper.php)
-    * [How to write a map](How-to-write-a-map)
+* **example**:
+  * **assets**:
+    * [config.js](config.js)
+    * [WCE-commands.js](WCE-commands.js)
+* **game**:
+  * **assets**:
+    * [config.js](config.js)
+    * [WCE-commands.js](WCE-commands.js)
+    * [WCE-gameSettings.js](WCE-gameSettings.js)
+    * [WCE-listeners.js](WCE-listeners.js)
+    * **maps**:
+      * [mapper.php](mapper.php)
+      * [How to write a map](How-to-write-a-map)
 
 ## Color formatting
 * [**Color formatting**](./Color-formatting)
 
 ## Custom functions
-#### TGE.getInstance()
-Returns current TGE instance.
-#### TGE.getInstanceName()
-Returns current TGE instance name.
+##### WCE.getInstance()
+Returns first WCE instance.
+##### WCE.getInstances()
+Returns all WCE instances.
+
+##### WCE.addInitListener(fn)
+Adds new listener function that is executed when new instance was inited.
+* **fn**: listener function.
+
+##### WCE.addKeydownListener(fn)
+Adds new listener function that is executed on keyup or on keydown events of cmd input.
+* **fn**: listener function.
+
+##### WCE.initListeners
+Returns all WCE init listeners.
+##### WCE.keydownListeners
+Returns all WCE keyboard listeners.
 
 ---
 
-## TGE.path:
-####TGE.path.pathPrefix
+## WCE.path (in [game/assets/WCE-gameSettings.js](WCE-gameSettings.js)):
+#####WCE.path.pathPrefix
 Returns current path prefix.
-####TGE.path.path
+#####WCE.path.path
 Returns current path without prefix.
-####TGE.path.get()
+#####WCE.path.get()
 Returns current path with prefix.
-####TGE.path.set(path)
+#####WCE.path.set(path)
 Sets the current path without prefix.
 * **path**: path name.
 
-####TGE.path.cd(path)
+#####WCE.path.cd(path)
 Navigates user by path.
 
 ---
 
-## TGE.getInstance() functions (and variables):
-####TGE.getInstance().version
-Returns current version of TGE.
-####TGE.getInstance().log(message [, type])
+## WCE.getInstance() functions (and variables):
+#####WCE.getInstance().version
+Returns current version of WCE.
+#####WCE.getInstance().log(message [, type])
 Prints out message depending on type.
 * **message**: message to show.
 * **type (optional)**: if `"cmd"`, then the message will be printed without [**color formatting**](./Color-formatting).
 
-####TGE.getInstance().sel(query [, selectAllOccurences])
+#####WCE.getInstance().sel(query [, selectAllOccurences])
 Selects element on website by query selector.
 * **query**: a CSS query.
 * **selectAllOccurences (optional)**: if set to true, it will print all possible occurences of query match. Returns an array.
 
-####TGE.getInstance().environment
-Returns query selector of TGE environment.
-####TGE.getInstance().config
-Returns TGE config from `assets/config.js` file.
-####TGE.getInstance().commands
-Returns all TGE commands from `assets/TGE-commands.js` file.
-####TGE.getInstance().items
-Returns all user's items.
+#####WCE.getInstance().environment
+Returns query selector of WCE environment.
+#####WCE.getInstance().config
+Returns WCE config from `assets/config.js` file.
+#####WCE.getInstance().commands
+Returns all WCE commands from `assets/WCE-commands.js` file.
+#####WCE.getInstance().items
+Returns all current user's items.
 
 ---
 
 ## New functions of `String`:
-####String.prototype.trim()
+#####String.prototype.trim()
 Trims a text. Example:
 ```javascript
 '  some text     '.trim()
 // returns 'some text'
 ```
 
-####String.prototype.replaceHTMLCharacters()
+#####String.prototype.replaceHTMLCharacters()
 Replaces `<`, `>`, `&` and ` ` to `&lt;`, `&gt;`, `&amp;`, `&nbsp;`. Example:
 ```javascript
 '> rock&roll! <'.replaceHTMLCharacters()
 // will return '&gt;&nbsp;rock&amp;roll!&nbsp;&lt;'
 ```
 
-####String.prototype.nl2br()
+#####String.prototype.nl2br()
 Replaces all new lines to `<br>`'s. Example:
 ```javascript
 'first\nsecond!'.nl2br()
 // will return 'first<br>second!'
 ```
 
-####String.prototype.replaceChatColors()
+#####String.prototype.replaceChatColors()
 Replaces all instances of `"&amp;"` following `0-9`, `a-f` or `r` with `font` tags.
 ```javascript
 'hello &athere &r!'.replaceHTMLCharacters().replaceChatColors()
